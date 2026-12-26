@@ -1,0 +1,46 @@
+# System Performance & Game Booster (C++ / Python)
+
+A lightweight Windows performance optimization utility built with a hybrid architecture: a low-level **C++ Win32 API engine** compiled as a `.dll` and a modern **Python (CustomTkinter)** graphical interface.
+
+## Overview
+Designed to help low-to-mid-end Windows systems reduce background resource contention and frame-time stuttering during gaming sessions without forcing users to close their open workspaces or browser tabs.
+
+## Key Features
+- **Live Hardware Telemetry:** Real-time CPU and RAM usage monitoring powered by `psutil`.
+- **Background RAM Cleanup:** Uses `EmptyWorkingSet` (`psapi.h`) to trim inactive working sets from background processes and free physical memory.
+- **Process Priority Elevation:** Sets the target game's CPU scheduling priority to `HIGH_PRIORITY_CLASS`.
+- **Process Freezing (Suspend / Resume):** Leverages Windows kernel functions (`NtSuspendProcess` and `NtResumeProcess` via `ntdll.dll`) to freeze resource-heavy background apps (such as browsers or launchers) at 0% CPU usage while gaming, safely resuming them upon exit.
+- **Auto-Boost Mode:** Automatically detects and optimizes a selected game executable as soon as it is launched.
+- **System Safety Exclusions:** Filters out critical and protected Windows processes to prevent system instability.
+
+## Tech Stack
+- **Core Engine:** C++17, Win32 API (`windows.h`, `tlhelp32.h`, `psapi.h`, `ntdll.dll`)
+- **UI & Automation:** Python 3.12, CustomTkinter, psutil, ctypes
+- **Compiler & Packaging:** MinGW-w64 (`g++`), PyInstaller
+
+## Project Structure
+- `booster_dll.cpp` - Low-level C++ Win32 engine (compiled into `booster.dll`)
+- `booster.cpp` - Standalone CLI prototype
+- `app.py` - Python GUI, live hardware monitor, and DLL controller
+- `icon.ico` - Custom application icon
+- `README.md` - Project documentation
+
+## Build Instructions (From Source)
+
+1. Compile the C++ DLL engine (x64 Release):
+   `g++ -O3 -m64 -shared booster_dll.cpp -o booster.dll -lpsapi`
+
+2. Install Python dependencies:
+   `pip install customtkinter psutil pyinstaller`
+
+3. Run the application directly:
+   `python app.py`
+
+4. Package into a standalone Windows executable (`.exe`):
+   `pyinstaller --noconfirm --onefile --windowed --uac-admin --icon="icon.ico" --name "GameBooster" --add-data "booster.dll;." --add-data "icon.ico;." app.py`
+
+## Disclaimer
+This tool optimizes resource allocation by trimming working sets, adjusting process priorities, and suspending background tasks. While it improves frame stability and frees physical RAM, it cannot bypass hardware requirements such as minimum GPU architecture or VRAM limits.
+
+---
+*Rocket icon made by Magnific from flaticon.com*
