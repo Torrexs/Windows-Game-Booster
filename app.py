@@ -127,6 +127,11 @@ class GameBoosterApp(ctk.CTk):
         )
         self.combo_processes.pack(side="left", fill="x", expand=True, padx=(0, 8))
 
+        # Bind mouse wheel to scroll through processes directly on the ComboBox
+        self.combo_processes.bind("<MouseWheel>", self.on_combo_scroll)
+        self.combo_processes._entry.bind("<MouseWheel>", self.on_combo_scroll)
+        self.combo_processes._canvas.bind("<MouseWheel>", self.on_combo_scroll)
+
         self.btn_refresh = ctk.CTkButton(
             self.selector_frame, 
             text="Refresh", 
@@ -184,6 +189,27 @@ class GameBoosterApp(ctk.CTk):
             command=self.unfreeze_all_apps
         )
         self.btn_unfreeze.pack(side="right", fill="x", expand=True, padx=(6, 0))
+
+    def on_combo_scroll(self, event):
+        values = self.combo_processes._values
+        if not values or len(values) <= 1:
+            return "break"
+
+        current = self.combo_processes.get()
+        try:
+            idx = values.index(current)
+        except ValueError:
+            idx = 0
+
+        if event.delta < 0:
+            # Scroll down -> next item
+            new_idx = min(idx + 1, len(values) - 1)
+        else:
+            # Scroll up -> previous item
+            new_idx = max(idx - 1, 0)
+
+        self.combo_processes.set(values[new_idx])
+        return "break"
 
     # ==========================================
     # TAB 2: VANGUARD & SYSTEM COMPATIBILITY
