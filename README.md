@@ -5,6 +5,14 @@ A lightweight Windows performance optimization utility built with a hybrid archi
 ## Overview
 Designed to help low-to-mid-end Windows systems reduce background resource contention and frame-time stuttering during gaming sessions without forcing users to close their open workspaces or browser tabs.
 
+## Quick Download & Usage (For Users)
+You do not need Python or a C++ compiler installed to use this tool:
+1. Go to the **[Releases](https://github.com)** page and download the `.zip` archive.
+2. **Extract the entire folder** (keep `GameBooster.exe` and the `_internal` folder together in the same directory).
+3. Double-click **`GameBooster.exe`** and accept the Administrator prompt.
+
+> **Note on Windows Defender / SmartScreen:** Because this executable is unsigned and uses low-level Win32 API calls (`OpenProcess`, `EmptyWorkingSet`, `NtSuspendProcess`) to trim memory and suspend background processes, antivirus software may occasionally flag it as a false positive. The complete source code is open in this repository for full inspection or manual compilation.
+
 ## Key Features
 - **Live Hardware Telemetry:** Real-time CPU and RAM usage monitoring powered by `psutil`.
 - **Background RAM Cleanup:** Uses `EmptyWorkingSet` (`psapi.h`) to trim inactive working sets from background processes and free physical memory.
@@ -16,7 +24,7 @@ Designed to help low-to-mid-end Windows systems reduce background resource conte
 ## Tech Stack
 - **Core Engine:** C++17, Win32 API (`windows.h`, `tlhelp32.h`, `psapi.h`, `ntdll.dll`)
 - **UI & Automation:** Python 3.12, CustomTkinter, psutil, ctypes
-- **Compiler & Packaging:** MinGW-w64 (`g++`), PyInstaller
+- **Compiler & Packaging:** MinGW-w64 (`g++`), PyInstaller (custom-built bootloader)
 
 ## Project Structure
 - `booster_dll.cpp` - Low-level C++ Win32 engine (compiled into `booster.dll`)
@@ -36,8 +44,8 @@ Designed to help low-to-mid-end Windows systems reduce background resource conte
 3. Run the application directly:
    `python app.py`
 
-4. Package into a standalone Windows executable (`.exe`):
-   `pyinstaller --noconfirm --onefile --windowed --uac-admin --icon="icon.ico" --name "GameBooster" --add-data "booster.dll;." --add-data "icon.ico;." app.py`
+4. Package into a standalone Windows directory bundle:
+   `pyinstaller --noconfirm --onedir --windowed --uac-admin --icon="icon.ico" --name "GameBooster" --add-data "booster.dll;." --add-data "icon.ico;." app.py`
 
 ## Disclaimer
 This tool optimizes resource allocation by trimming working sets, adjusting process priorities, and suspending background tasks. While it improves frame stability and frees physical RAM, it cannot bypass hardware requirements such as minimum GPU architecture or VRAM limits.
