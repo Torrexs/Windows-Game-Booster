@@ -3,7 +3,7 @@
 A lightweight Windows performance optimization utility built with a hybrid architecture: a low-level **C++ Win32 API engine** compiled as a `.dll` and a modern **Python (CustomTkinter)** graphical interface.
 
 ## Overview
-Designed to help low-to-mid-end Windows systems reduce background resource contention and frame-time stuttering during gaming sessions without forcing users to close their open workspaces or browser tabs.
+Designed to help low-to-mid-end Windows systems reduce background resource contention and frame-time stuttering during gaming sessions without forcing users to close their open workspaces or browser tabs. It also includes built-in system diagnostics to verify kernel-level anti-cheat compatibility (such as Riot Vanguard) and repair common service errors.
 
 ## Quick Download & Usage (For Users)
 You do not need Python or a C++ compiler installed to use this tool:
@@ -15,11 +15,18 @@ You do not need Python or a C++ compiler installed to use this tool:
 
 ## Key Features
 - **Live Hardware Telemetry:** Real-time CPU and RAM usage monitoring powered by `psutil`.
-- **Background RAM Cleanup:** Uses `EmptyWorkingSet` (`psapi.h`) to trim inactive working sets from background processes and free physical memory.
+- **On-Demand & Periodic RAM Cleanup:** Uses `EmptyWorkingSet` (`psapi.h`) to trim inactive working sets from background processes on demand or automatically every **3 minutes** during gameplay.
 - **Process Priority Elevation:** Sets the target game's CPU scheduling priority to `HIGH_PRIORITY_CLASS`.
 - **Process Freezing (Suspend / Resume):** Leverages Windows kernel functions (`NtSuspendProcess` and `NtResumeProcess` via `ntdll.dll`) to freeze resource-heavy background apps (such as browsers or launchers) at 0% CPU usage while gaming, safely resuming them upon exit.
 - **Auto-Boost Mode:** Automatically detects and optimizes a selected game executable as soon as it is launched.
+- **Quick Process Scrolling:** Hover over the process selector dropdown and use the **mouse wheel** to cycle rapidly through active user applications.
+- **Anti-Cheat & Security Diagnostics:** Verifies **UEFI Secure Boot**, **TPM 2.0**, and **Riot Vanguard (`vgc`)** service states (`VAN 9001/9003`), with one-click repair for `VAN 57 / 84` errors.
 - **System Safety Exclusions:** Filters out critical and protected Windows processes to prevent system instability.
+
+## What's New in v1.1.0
+- **Periodic RAM Cleanup:** Added an automated 3-minute background timer to periodically trim working sets during extended gaming sessions.
+- **Vanguard & Boot Security Diagnostics:** Added a dedicated tab to scan TPM 2.0, Secure Boot, and repair the Vanguard (`vgc`) service.
+- **Mouse Wheel Process Navigation:** Added direct mouse wheel scrolling on the process selector box for faster target selection.
 
 ## Tech Stack
 - **Core Engine:** C++17, Win32 API (`windows.h`, `tlhelp32.h`, `psapi.h`, `ntdll.dll`)
@@ -29,7 +36,7 @@ You do not need Python or a C++ compiler installed to use this tool:
 ## Project Structure
 - `booster_dll.cpp` - Low-level C++ Win32 engine (compiled into `booster.dll`)
 - `booster.cpp` - Standalone CLI prototype
-- `app.py` - Python GUI, live hardware monitor, and DLL controller
+- `app.py` - Python GUI, live hardware monitor, diagnostics, and DLL controller
 - `icon.ico` - Custom application icon
 - `README.md` - Project documentation
 
